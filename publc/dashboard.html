@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Technoclub Inventory</title><link rel="stylesheet" href="/style.css">
+  <script>try{if(localStorage.getItem('tc-theme')==='dark')document.documentElement.classList.add('dark-preload')}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="header-left"><button class="icon-button" id="menuToggle" aria-label="Toggle navigation">☰</button><strong class="brand">TECHNOCLUB</strong><span class="header-title">Project Inventory</span></div><div class="header-right"><button type="button" class="secondary assistant-top-button" id="assistantShortcut">✦ Assistant</button><span id="userLabel" class="user-label">Loading…</span><button class="secondary" id="themeToggle">☾ Dark</button></div></header>
+<aside class="sidebar" id="sidebar"><div class="side-title">Navigation</div><nav id="nav"></nav><div class="side-actions"><button class="secondary full" id="editNav">✎ Edit navigation</button><button class="secondary full" id="signOut">↪ Sign out</button></div><section id="navCustomizer" class="customizer hidden"><h3>Edit navigation</h3><div id="navOrderList"></div><div id="navRestoreList"></div><button id="saveNav" class="primary full" type="button">Save order</button><button id="resetNav" class="secondary full" type="button">Reset</button></section></aside>
+<main id="app" class="content"><div class="loading">Loading your workspace…</div></main>
+<footer class="app-footer"><div class="footer-main"><div class="footer-about"><div class="footer-brand"><span class="footer-mark">TC</span><div><strong>TECHNOCLUB</strong><small>Project Inventory</small></div></div><p>One workspace for projects, components, resources and club activities.</p><div class="footer-status-line"><i></i><span>Workspace ready</span></div></div><div class="footer-column"><h3>Workspace</h3><span>Projects</span><span>Inventory</span><span>Activities</span></div><div class="footer-column"><h3>Collaboration</h3><span>Community</span><span>Shared chat</span><span>Change history</span></div><div class="footer-column"><h3>Account</h3><span>Permissions</span><span>Appearance</span><span>Settings</span></div></div><div class="footer-bottom"><span>© Technoclub</span><span>Keep building. Keep learning.</span></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle">Add item</h2><button class="icon-button" id="modalClose" type="button" aria-label="Close">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="secondary" id="modalCancel" type="button">Cancel</button><button class="primary" id="modalSave" value="default">Save</button></div></form></dialog>
+<script src="/app.js"></script></body></html>
+
