@@ -1,4 +1,4 @@
-# htechno
+
 A full-stack Node.js + SQLite web application for managing club inventory, project workspaces, resources, supplier purchases, equipment borrowing, maintenance logs, tasks, activities, community Q&A, and role-based user permissions.
 
 ## Quick Start
