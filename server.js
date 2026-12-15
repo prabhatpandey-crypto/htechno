@@ -36,7 +36,7 @@ if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET must be set in production. Generate a long random secret before deployment.');
 }
 
-app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
+app.set('trust proxy', 1);
 app.use(session({
   name: 'technoclub.sid',
   secret: process.env.SESSION_SECRET || 'local-development-only-change-this-secret',
@@ -771,7 +771,7 @@ app.post('/api/assistant', requireLogin, (req, res) => {
     const low = prompt.toLowerCase();
     let answer = 'I can help with Technoclub projects, components, activities and learning. Add an OPENAI_API_KEY to the server environment to enable AI-powered replies.';
     if (/low stock|stock|inventory/.test(low)) {
-      const rows = db.prepare('SELECT name,quantity,required_quantity FROM inventory_items WHERE CAST(quantity AS REAL) < CAST(required_quantity AS REAL) AND TRIM(required_quantity) <> '' ORDER BY name LIMIT 15').all();
+      const rows = db.prepare("SELECT name,quantity,required_quantity FROM inventory_items WHERE CAST(quantity AS REAL) < CAST(required_quantity AS REAL) AND TRIM(required_quantity) <> '' ORDER BY name LIMIT 15").all();
       answer = rows.length
         ? 'Low-stock items:\n' + rows.map(x => `• ${x.name}: ${x.quantity} available; ${x.required_quantity} required`).join('\n')
         : 'No items are currently below their required quantity.';
