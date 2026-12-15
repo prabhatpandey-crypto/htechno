@@ -122,7 +122,7 @@ body, html { background:#061426; color:var(--text); }
 body { font-family:Inter, "Segoe UI", system-ui, sans-serif; overflow-x:hidden; }
 body::before {
   content:""; position:fixed; inset:76px 0 0; z-index:-1; pointer-events:none;
-  opacity:1; background:#061426 url('/electronics-bg.svg') center top / cover no-repeat;
+  opacity:1; background:#061426 url('/electronics-gn.png') center top / cover no-repeat;
   mask-image:none;
 }
 body::after {
