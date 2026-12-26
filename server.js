@@ -139,38 +139,6 @@ CREATE TABLE IF NOT EXISTS tasks (
   completed_at TEXT DEFAULT '',
   FOREIGN KEY(created_by) REFERENCES users(id) ON DELETE SET NULL
 );
-// PUBLIC SIGN UP: lets anyone create their own ID & password as a 'student'
-app.post('/api/register', async (req, res) => {
-  const username = String(req.body.username || '').trim();
-  const password = String(req.body.password || '');
-
-  if (!username || username.length < 3) {
-    return res.status(400).json({ error: 'Username must be at least 3 characters.' });
-  }
-  if (password.length < 8) {
-    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
-  }
-
-  try {
-    const passwordHash = await hashPassword(password);
-    const info = db.prepare('INSERT INTO users(username, password_hash, role, active) VALUES(?, ?, ?, 1)')
-      .run(username, passwordHash, 'student');
-
-    req.session.regenerate(err => {
-      if (err) return res.status(500).json({ error: 'Account created, but could not start session. Please sign in.' });
-      req.session.userId = info.lastInsertRowid;
-      req.session.save(saveErr => {
-        if (saveErr) return res.status(500).json({ error: 'Account created, please sign in.' });
-        res.json({ success: true, user: { id: info.lastInsertRowid, username, role: 'student' } });
-      });
-    });
-  } catch (e) {
-    if (e.message && e.message.includes('UNIQUE')) {
-      return res.status(409).json({ error: 'That username is already taken. Choose another one.' });
-    }
-    res.status(500).json({ error: 'Could not create account. Please try again.' });
-  }
-});
 `);
 
 const PERMISSIONS = {
@@ -275,6 +243,39 @@ app.post('/api/login', async (req, res) => {
       res.json({ success: true, user: { id: user.id, username: user.username, role: user.role } });
     });
   });
+});
+
+// PUBLIC SIGN UP: lets anyone create their own ID & password as a 'student'
+app.post('/api/register', async (req, res) => {
+  const username = String(req.body.username || '').trim();
+  const password = String(req.body.password || '');
+
+  if (!username || username.length < 3) {
+    return res.status(400).json({ error: 'Username must be at least 3 characters.' });
+  }
+  if (password.length < 8) {
+    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+  }
+
+  try {
+    const passwordHash = await hashPassword(password);
+    const info = db.prepare('INSERT INTO users(username, password_hash, role, active) VALUES(?, ?, ?, 1)')
+      .run(username, passwordHash, 'student');
+
+    req.session.regenerate(err => {
+      if (err) return res.status(500).json({ error: 'Account created, but could not start session. Please sign in.' });
+      req.session.userId = info.lastInsertRowid;
+      req.session.save(saveErr => {
+        if (saveErr) return res.status(500).json({ error: 'Account created, please sign in.' });
+        res.json({ success: true, user: { id: info.lastInsertRowid, username, role: 'student' } });
+      });
+    });
+  } catch (e) {
+    if (e.message && e.message.includes('UNIQUE')) {
+      return res.status(409).json({ error: 'That username is already taken. Choose another one.' });
+    }
+    res.status(500).json({ error: 'Could not create account. Please try again.' });
+  }
 });
 
 app.get('/api/me', requireLogin, (req, res) => {
