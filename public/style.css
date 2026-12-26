@@ -357,3 +357,20 @@ input::placeholder,textarea::placeholder { color:var(--muted)!important; }
 dialog { color:var(--text)!important; background:var(--panel-solid)!important; border-color:var(--line)!important; }
 .login-page { background:var(--bg)!important; }
 .toast { background:var(--text)!important; color:var(--panel-solid)!important; }
+/* Energetic neon hover & glow polish */
+.card, .project-card, .panel, .login-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover, .project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 120, 255, 0.55) !important;
+  box-shadow: 0 12px 30px rgba(0, 140, 255, 0.16), 0 0 18px rgba(118, 88, 255, 0.18) !important;
+}
+.primary:hover:not(:disabled) {
+  box-shadow: 0 0 20px rgba(118, 88, 255, 0.55) !important;
+  transform: translateY(-1px);
+}
+.login-card {
+  border-top: 3px solid #7658ff !important;
+  box-shadow: 0 20px 55px rgba(0, 8, 24, 0.65), 0 0 32px rgba(118, 88, 255, 0.15) !important;
+}
